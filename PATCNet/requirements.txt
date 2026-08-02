@@ -1,4 +1,0 @@
-torch
-einops
-numpy
-scikit-learn
