@@ -10,7 +10,7 @@
 [![Supplementary material](https://img.shields.io/badge/Supplementary-PDF-238636.svg)](./Supplementary_Material.pdf)
 [![arXiv preprint](https://img.shields.io/badge/arXiv-2604.16554-b31b1b.svg)](https://arxiv.org/abs/2604.16554)
 
-[Results](#results) · [Datasets](#datasets) · [Quick start](#quick-start) · [Training](#training) · [Citation](#citation) · [License](#license) · [Acknowledgments](#acknowledgments)
+[Results](#results) · [Datasets](#datasets) · [Training](#training) · [Citation](#citation) · [License](#license) · [Acknowledgments](#acknowledgments)
 
 </div>
 
@@ -113,36 +113,6 @@ The top row shows XW-Stroke and the bottom row shows 2019-Stroke. From left to r
 ![Six t-SNE plots comparing source and target trials at three stages for both datasets.](./Fig/tsne-jbhi.png)
 
 </details>
-
-## Quick start
-
-The following example checks the model's input and output shapes using synthetic data and randomly initialized weights. It requires only PyTorch and einops.
-
-```bash
-git clone https://github.com/wxk1224/PA-TCNet.git
-cd PA-TCNet
-python -m pip install torch "einops>=0.6"
-```
-
-From the repository root, run the following in Python.
-
-```python
-import torch
-from Model.model import PATCNet
-
-# Two XW-Stroke trials, each with 30 channels and 1,000 samples.
-x = torch.randn(2, 30, 1000)
-model = PATCNet(
-    num_channels=30, num_classes=2, embedding_dim=30, depth=2,
-    flattened_feature_dim=(1000 // 8 // 8) * 30,
-).eval()
-
-with torch.inference_mode():
-    logits = model(x)
-print(logits.shape)  # torch.Size([2, 2])
-```
-
-Each row contains two class logits. For intermediate features, call `model(x, return_features=True, return_block_details=True)`.
 
 ## Code structure
 
